@@ -58,7 +58,8 @@ def build(locale):
         # Keep the owner's award-priority order from content.json.
         items = ''
         for year, award, event, level, role in entries:
-            items += f'<li><span class="award-year">{e(tr(year))}: </span>{e(tr(event))} <span class="award-parenthesis">(</span><span class="award-prize">{e(tr(award))}</span><span class="award-parenthesis">, </span><span class="award-role">{e(tr(role))}</span><span class="award-parenthesis">)</span></li>'
+            role_html = f'<span class="award-parenthesis">, </span><span class="award-role">{e(tr(role))}</span>' if role else ''
+            items += f'<li><span class="award-year">{e(tr(year))}: </span>{e(tr(event))} <span class="award-parenthesis">(</span><span class="award-prize">{e(tr(award))}</span>{role_html}<span class="award-parenthesis">)</span></li>'
         awards += f'<div class="award-group"><h3 id="awards-{group_id}">{e(tr(title))}</h3><div class="award-window award-window-{group_id}" tabindex="0" role="region" aria-labelledby="awards-{group_id}"><ul class="awards">{items}</ul></div><p class="scroll-hint">{e(tr("↕ Scrollable"))}</p></div>'
     scholarships = ''
     for year, award, event, level, role in c['awards']:
